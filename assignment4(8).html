@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Number Counter</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1>Unique Number Counter</h1>
+        
+        <div>
+            <label for="array-input">Enter numbers (comma-separated):</label>
+            <br>
+            <input type="text" id="array-input" placeholder="e.g., 10, 20, 10, 30">
+            <br><br>
+            <button id="process-btn">Process Numbers</button>
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>Original Numbers Entered:</h2>
+            <div id="original-array"></div>
+        </div>
+
+        <div>
+            <h2>Unique Numbers (Set):</h2>
+            <div id="unique-array"></div>
+        </div>
+        
+        <div>
+            <h2>Size of the Set (Unique Count):</h2>
+            <div id="set-size"></div>
+        </div>
+    </div>
+
+    <script>
+        const processBtn = document.getElementById('process-btn');
+        const arrayInput = document.getElementById('array-input');
+        const originalArrayDiv = document.getElementById('original-array');
+        const uniqueArrayDiv = document.getElementById('unique-array');
+        const setSizeDiv = document.getElementById('set-size');
+
+        processBtn.addEventListener('click', () => {
+            const inputText = arrayInput.value;
+
+            if (inputText.trim() === '') {
+                originalArrayDiv.textContent = '';
+                uniqueArrayDiv.textContent = '';
+                setSizeDiv.textContent = '';
+                return;
+            }
+
+           
+            const inputArray = inputText.split(',')
+                                      .map(item => Number(item.trim()))
+                                      .filter(num => !isNaN(num));
+
+            
+            const uniqueNumberSet = new Set(inputArray);
+
+            
+            const size = uniqueNumberSet.size;
+
+            
+            const uniqueArray = [...uniqueNumberSet];
+
+            
+            originalArrayDiv.textContent = JSON.stringify(inputArray);
+            uniqueArrayDiv.textContent = JSON.stringify(uniqueArray);
+            setSizeDiv.textContent = size;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+        <link href="assignment4(1).css" rel="stylesheet">
+
+</head>
+<body>
+
+    <button id="changeColorBtn">Change My Color!</button>
+
+    <script>
+        const colorButton = document.getElementById('changeColorBtn');
+
+        colorButton.addEventListener('click', function () {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            
+            document.body.style.backgroundColor = randomColor;
+        });
+    </script>
+
+</body>
+</html>

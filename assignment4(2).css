@@ -1,0 +1,43 @@
+  
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem 4rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(1,1,1,1);
+        }
+        #counter-display {
+            font-size: 5rem;
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+        button {
+            font-size: 2rem;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #e9e9e9;
+        }
+        
+        #decrement-btn{
+            background-color: rgb(219, 52, 52);
+        }
+        #increment-btn{
+            background-color: rgb(93, 201, 93);
+        }
+         #decrement-btn:active{
+            background-color:red ;
+        }
+         #increment-btn:active{
+            background-color: rgb(2, 252, 2);
+        }

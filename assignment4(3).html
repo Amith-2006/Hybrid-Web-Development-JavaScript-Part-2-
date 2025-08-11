@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+   
+    <title>Aesthetic Hover Effect</title>
+    
+    
+    <style>
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        
+        #hover-text {
+            padding: 2rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            text-align: center;
+        }
+
+       
+        #hover-text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+            color: #fff;
+            background-color: #6a85b6;
+        }
+    </style>
+</head>
+<body>
+    
+    
+    <p id="hover-text">Hover over me!</p>
+
+    <script>
+        const hoverText = document.getElementById('hover-text');
+        
+        const originalText = hoverText.textContent;
+
+        hoverText.addEventListener('mouseover', () => {
+            hoverText.textContent = "You're hovering! 😊";
+        });
+
+        hoverText.addEventListener('mouseout', () => {
+            hoverText.textContent = originalText;
+        });
+    </script>
+
+</body>
+</html>

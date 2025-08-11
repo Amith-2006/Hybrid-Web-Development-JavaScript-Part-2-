@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Deduplicator</title>
+    
+</head>
+<body>
+
+    <div>
+        <h1>Array Deduplicator</h1>
+        
+        <div>
+            <label for="array-input">Enter array items (comma-separated):</label>
+            <br>
+            <input type="text" id="array-input" placeholder="e.g., apple, banana, apple">
+            <br><br>
+            <button id="deduplicate-btn">Remove Duplicates</button>
+        </div>
+
+        <hr>
+
+        <div>
+            <h2>Original Array:</h2>
+            <div id="original-array"></div>
+        </div>
+
+        <div>
+            <h2>Array with Duplicates Removed:</h2>
+            <div id="unique-array"></div>
+        </div>
+    </div>
+
+    <script>
+        function removeDuplicates(arr) {
+            return [...new Set(arr)];
+        }
+
+        const deduplicateBtn = document.getElementById('deduplicate-btn');
+        const arrayInput = document.getElementById('array-input');
+        const originalArrayDiv = document.getElementById('original-array');
+        const uniqueArrayDiv = document.getElementById('unique-array');
+
+        deduplicateBtn.addEventListener('click', () => {
+            const inputText = arrayInput.value;
+
+            if (inputText.trim() === '') {
+                originalArrayDiv.textContent = '';
+                uniqueArrayDiv.textContent = '';
+                return;
+            }
+
+            const inputArray = inputText.split(',').map(item => item.trim());
+            const outputArray = removeDuplicates(inputArray);
+
+            originalArrayDiv.textContent = JSON.stringify(inputArray, null, 2);
+            uniqueArrayDiv.textContent = JSON.stringify(outputArray, null, 2);
+        });
+    </script>
+
+</body>
+</html>

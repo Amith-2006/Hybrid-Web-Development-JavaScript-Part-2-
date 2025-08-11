@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Counter</title>
+    <link href="assignment4(2).css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Counter</h1>
+        
+        <div id="counter-display">0</div>
+        
+        <div>
+            <button id="decrement-btn">-</button>
+            <button id="increment-btn">+</button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let count = 0;
+
+            const counterDisplay = document.getElementById('counter-display');
+            const incrementBtn = document.getElementById('increment-btn');
+            const decrementBtn = document.getElementById('decrement-btn');
+
+            function updateDisplay() {
+                counterDisplay.textContent = count;
+            }
+
+            incrementBtn.addEventListener('click', () => {
+                count++;
+                updateDisplay();
+            });
+            
+            decrementBtn.addEventListener('click', () => {
+                count--;
+                updateDisplay();
+            });
+        });
+    </script>
+
+</body>
+</html>

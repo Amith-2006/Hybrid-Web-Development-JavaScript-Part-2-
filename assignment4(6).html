@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phone Number Validator</title> 
+</head>
+<body>
+
+    <div class="validator-container">
+        <h1>Phone Number Validator</h1>
+        <form id="phone-form">
+            <input type="text" id="phone-input" placeholder="Enter a 10-digit number">
+            <button type="submit">Validate</button>
+        </form>
+        <p id="result-message"></p>
+    </div>
+
+    <script>
+        const phoneForm = document.getElementById('phone-form');
+        const phoneInput = document.getElementById('phone-input');
+        const resultMessage = document.getElementById('result-message');
+
+        function isValidPhoneNumber(phone) {
+            
+            const phoneRegex = /^\d{10}$/;
+            return phoneRegex.test(phone);
+        }
+
+        phoneForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const phoneNumber = phoneInput.value;
+            if (isValidPhoneNumber(phoneNumber)) {
+                resultMessage.textContent = 'Valid phone number!';
+                resultMessage.className = 'valid';
+            } else {
+                resultMessage.textContent = 'Invalid phone number.';
+                resultMessage.className = 'invalid';
+            }
+        });
+    </script>
+
+</body>
+</html>
